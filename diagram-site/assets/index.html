@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagrams</title>
+  <meta name="description" content="Interactive diagram website.">
+  <!-- Self-contained: no external fonts; CSS falls back to the system font stack. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="hamburger" class="hamburger" aria-label="Toggle navigation">☰</button>
+
+  <div class="app">
+    <div class="scrim" aria-hidden="true"></div>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 id="brand-title">Diagrams</h1>
+        <div class="sub" id="brand-sub"></div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <div class="sidebar-foot">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <span aria-hidden="true">◐</span><span id="theme-label">Light</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="canvas">
+      <div class="canvas-inner"><div id="views"></div></div>
+    </main>
+
+    <footer class="atlas-foot" id="footer"></footer>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <button class="drawer-close" id="drawer-close" aria-label="Close details">×</button>
+      <div class="dk mono" id="drawer-kicker"></div>
+      <h3 id="drawer-title">Node</h3>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- order matters: config + data define globals, mermaid before app, app last -->
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="mermaid.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

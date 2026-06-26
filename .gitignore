@@ -1,0 +1,8 @@
+# Internal review scratch — kept local, not part of the shared bundle
+REVIEWED.md
+PR-comment.md
+*_REVIEW_*.md
+
+# OS / editor noise
+.DS_Store
+*.swp
